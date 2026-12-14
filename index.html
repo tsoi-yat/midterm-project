@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微光淺海｜莫蘭迪流沙與珊瑚菌絲生態景觀</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 左上角極簡標題與即時命名展示 -->
+  <div class="header-watermark" id="watermark">
+    <h1 id="displayTitle"></h1>
+    <p id="displayMeta">pH 7.2 中性晨霧 ｜ 22°C 舒緩生長 ｜ 拖曳撒沙・點擊喚醒微光</p>
+  </div>
+
+  <!-- 展開面板按鈕 (收起時顯示) -->
+  <button class="toggle-panel-btn" id="openPanelBtn" title="展開控制面板">
+    <span>🎛️ 生態調控</span>
+  </button>
+
+  <!-- 右側莫蘭迪毛玻璃控制面板 -->
+  <aside class="control-panel" id="controlPanel">
+    <div class="panel-header">
+      <span class="panel-title">淺海環境調控艙</span>
+      <button class="collapse-btn" id="collapseBtn" title="隱藏面板專心觀賞">收起 ✕</button>
+    </div>
+
+    <!-- 互動模式選擇 -->
+    <div class="mode-group">
+      <button class="mode-btn active" data-mode="mix">
+        <span class="icon">✨</span>
+        <span>流沙＋孢子</span>
+      </button>
+      <button class="mode-btn" data-mode="sand">
+        <span class="icon">⏳</span>
+        <span>純粹流沙</span>
+      </button>
+      <button class="mode-btn" data-mode="ripple">
+        <span class="icon">🫧</span>
+        <span>點擊共振</span>
+      </button>
+    </div>
+
+    <!-- Input 1: 酸鹼值滑桿 (色系轉換) -->
+    <div class="control-group">
+      <div class="control-label">
+        <span>🧪 海水酸鹼值 (pH 色系)</span>
+        <span class="control-value" id="phValue">pH 7.2 鼠尾草綠</span>
+      </div>
+      <input type="range" id="phSlider" min="4.0" max="10.0" step="0.1" value="7.2" />
+    </div>
+
+    <!-- Input 2: 溫度滑桿 (生長速度與搖擺活力) -->
+    <div class="control-group">
+      <div class="control-label">
+        <span>🌡️ 淺海暖流溫度 (生長/搖擺)</span>
+        <span class="control-value" id="tempValue">22°C 舒緩</span>
+      </div>
+      <input type="range" id="tempSlider" min="10" max="36" step="1" value="22" />
+    </div>
+
+    <!-- Input 3: 流沙筆刷大小 -->
+    <div class="control-group">
+      <div class="control-label">
+        <span>🌾 撒沙流量密度</span>
+        <span class="control-value" id="brushValue">適中</span>
+      </div>
+      <input type="range" id="brushSlider" min="1" max="5" step="1" value="3" />
+    </div>
+
+    <!-- 點擊共振能量條 -->
+    <div class="resonance-bar-wrap">
+      <div class="control-label" style="margin-bottom: 2px;">
+        <span>✨ 淡螢光共振活性 (連點水面提升)</span>
+        <span class="control-value" id="resonanceValue">15%</span>
+      </div>
+      <div class="resonance-track">
+        <div class="resonance-fill" id="resonanceFill"></div>
+      </div>
+    </div>
+
+    <!-- Input 4: 專屬海域命名 -->
+    <div class="control-group">
+      <div class="control-label">
+        <span>🏷️ 淺海標本命名</span>
+      </div>
+      <input type="text" class="text-input" id="titleInput" placeholder="請輸入標本名稱..." value="" maxlength="28" />
+    </div>
+
+    <!-- 音效與重置、截圖 -->
+    <div class="action-row">
+      <button class="btn" id="soundBtn">🔇 淺海白噪音: 關</button>
+      <button class="btn" id="clearBtn">🌊 潮汐撫平</button>
+      <button class="btn btn-primary" id="snapshotBtn">📸 封存淺海明信片 (PNG)</button>
+    </div>
+  </aside>
+
+  <!-- 底部操作直覺提示 -->
+  <div class="hint-pill">
+    <strong>長按拖曳滑鼠</strong>：傾瀉莫蘭迪彩沙並自動萌發珊瑚與傘菌 ｜ <strong>隨意點擊多下</strong>：激起水波、喚醒淡螢光搖擺共振
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
